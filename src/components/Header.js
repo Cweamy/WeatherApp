@@ -1,11 +1,18 @@
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import React from 'react';
 
 
-export default function Header({ onLocationPress, loading }) {
-    return (
-        <View style={styles.container}>
-            <Text style={styles.textStyle}>Weather App</Text>
-        </View>
-    );
+import {View , Text , TouchableOpacity} from "react-native"
+
+import { styles } from "../Styles/globalStyles" 
+
+export default function Header({onLocationPress,loading }){
+    return(
+        <View style={styles.header}>
+            <Text style={styles.headerTitle}> 🌤️ Weather App</Text>
+            <TouchableOpacity>
+                onPress={onLocationPress}
+                disabled={loading}
+                <Text style={styles.locationButton}> 📍</Text>
+            </TouchableOpacity>
+        </View> 
+    )
 }
